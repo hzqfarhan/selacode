@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SelaCode — Offline</title>
+<meta name="theme-color" content="#2a060d" />
+<style>
+  :root { color-scheme: light dark; --fg: #3a0d12; --bg: #fff5f5; --accent: #d6336c; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #fbeaee; --bg: #18040a; --accent: #e25a82; } }
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body { display: grid; place-items: center; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); }
+  main { text-align: center; max-width: 420px; padding: 1.5rem; }
+  h1 { margin: 0 0 .5rem; }
+  p { opacity: .8; }
+  button { margin-top: 1rem; padding: .6rem 1rem; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: #fff; font: inherit; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>You're offline</h1>
+  <p>SelaCode works offline, but this page hasn't been cached yet. Reconnect once to install the app shell, and you'll never see this again.</p>
+  <button type="button" onclick="location.reload()">Retry</button>
+</main>
+</body>
+</html>

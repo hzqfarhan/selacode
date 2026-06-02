@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SelaCode">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d6336c"/>
+      <stop offset="100%" stop-color="#b21f54"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#g)"/>
+  <g transform="translate(96 96) scale(0.625)">
+    <g fill="#fff5f5">
+      <rect x="80"  y="80"  width="80" height="80" rx="14"/>
+      <rect x="100" y="100" width="40" height="40" rx="6" fill="#d6336c"/>
+      <rect x="352" y="80"  width="80" height="80" rx="14"/>
+      <rect x="372" y="100" width="40" height="40" rx="6" fill="#d6336c"/>
+      <rect x="80"  y="352" width="80" height="80" rx="14"/>
+      <rect x="100" y="372" width="40" height="40" rx="6" fill="#d6336c"/>
+    </g>
+    <g fill="#fff5f5">
+      <rect x="200" y="200" width="20" height="20"/>
+      <rect x="240" y="200" width="20" height="20"/>
+      <rect x="280" y="200" width="20" height="20"/>
+      <rect x="200" y="240" width="20" height="20"/>
+      <rect x="280" y="240" width="20" height="20"/>
+      <rect x="200" y="280" width="20" height="20"/>
+      <rect x="240" y="280" width="20" height="20"/>
+      <rect x="280" y="280" width="20" height="20"/>
+      <rect x="320" y="240" width="20" height="20"/>
+      <rect x="320" y="280" width="20" height="20"/>
+      <rect x="320" y="200" width="20" height="20"/>
+      <rect x="200" y="320" width="20" height="20"/>
+      <rect x="240" y="320" width="20" height="20"/>
+    </g>
+    <g fill="none" stroke="#fff5f5" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M250 360 C 215 330, 195 305, 220 280 C 245 255, 290 270, 295 240 C 300 210, 270 195, 240 200"/>
+    </g>
+  </g>
+</svg>
