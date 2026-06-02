@@ -42,8 +42,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <header className="shell" style={{ paddingBottom: 0 }}>
               <div className="topbar">
                 <div className="brand">
-                  <span className="mark" aria-hidden>S</span>
-                  <span>SelaCode</span>
+                  <img src="/icons/seladevslogo.png" alt="" width="36" height="36" style={{ borderRadius: 10 }} />
+                  <span>selacode <span className="muted" style={{ fontWeight: 500 }}>by seladevs</span></span>
                 </div>
                 <div className="controls no-print">
                   <LangSwitcher />
@@ -54,7 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </header>
             <main className="shell">{children}</main>
             <footer className="no-print">
-              SelaCode · everything runs locally · no tracking · no servers
+              selacode by seladevs · everything runs locally · no tracking · no servers
             </footer>
             <SWRegister />
           </ToastProvider>

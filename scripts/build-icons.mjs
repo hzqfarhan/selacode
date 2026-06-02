@@ -7,14 +7,20 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..', 'public', 'icons');
 mkdirSync(root, { recursive: true });
 
-const fg = '#3a0d12';
+const source = resolve(root, 'seladevslogo.png');
+const meta = await sharp(source).metadata();
+if (!meta.width || !meta.height) throw new Error('Could not read seladevslogo.png');
+
+const srcBuf = await sharp(source).png().toBuffer();
+const srcB64 = srcBuf.toString('base64');
+
 const accent = '#d6336c';
 const accent2 = '#b21f54';
-const lightBg = '#fff5f5';
+const wine = '#2a060d';
 
 function svgAny() {
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SelaCode">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" role="img" aria-label="selacode by seladevs">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="${accent}"/>
@@ -22,38 +28,15 @@ function svgAny() {
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="96" ry="96" fill="url(#g)"/>
-  <g fill="${lightBg}">
-    <rect x="80"  y="80"  width="80" height="80" rx="14"/>
-    <rect x="100" y="100" width="40" height="40" rx="6" fill="${accent}"/>
-    <rect x="352" y="80"  width="80" height="80" rx="14"/>
-    <rect x="372" y="100" width="40" height="40" rx="6" fill="${accent}"/>
-    <rect x="80"  y="352" width="80" height="80" rx="14"/>
-    <rect x="100" y="372" width="40" height="40" rx="6" fill="${accent}"/>
-  </g>
-  <g fill="${lightBg}">
-    <rect x="200" y="200" width="20" height="20"/>
-    <rect x="240" y="200" width="20" height="20"/>
-    <rect x="280" y="200" width="20" height="20"/>
-    <rect x="200" y="240" width="20" height="20"/>
-    <rect x="280" y="240" width="20" height="20"/>
-    <rect x="200" y="280" width="20" height="20"/>
-    <rect x="240" y="280" width="20" height="20"/>
-    <rect x="280" y="280" width="20" height="20"/>
-    <rect x="320" y="240" width="20" height="20"/>
-    <rect x="320" y="280" width="20" height="20"/>
-    <rect x="320" y="200" width="20" height="20"/>
-    <rect x="200" y="320" width="20" height="20"/>
-    <rect x="240" y="320" width="20" height="20"/>
-  </g>
-  <g fill="none" stroke="${lightBg}" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M250 360 C 215 330, 195 305, 220 280 C 245 255, 290 270, 295 240 C 300 210, 270 195, 240 200"/>
-  </g>
+  <image x="96" y="56" width="320" height="320" xlink:href="data:image/png;base64,${srcB64}"/>
+  <text x="256" y="448" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-weight="800" font-size="46" letter-spacing="2" fill="#fff">SELACODE</text>
+  <text x="256" y="486" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-weight="500" font-size="22" letter-spacing="3" fill="#fff" opacity="0.85">BY SELADEVS</text>
 </svg>`;
 }
 
 function svgMaskable() {
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SelaCode">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" role="img" aria-label="selacode by seladevs">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="${accent}"/>
@@ -61,33 +44,10 @@ function svgMaskable() {
     </linearGradient>
   </defs>
   <rect width="512" height="512" fill="url(#g)"/>
-  <g transform="translate(96 96) scale(0.625)">
-    <g fill="${lightBg}">
-      <rect x="80"  y="80"  width="80" height="80" rx="14"/>
-      <rect x="100" y="100" width="40" height="40" rx="6" fill="${accent}"/>
-      <rect x="352" y="80"  width="80" height="80" rx="14"/>
-      <rect x="372" y="100" width="40" height="40" rx="6" fill="${accent}"/>
-      <rect x="80"  y="352" width="80" height="80" rx="14"/>
-      <rect x="100" y="372" width="40" height="40" rx="6" fill="${accent}"/>
-    </g>
-    <g fill="${lightBg}">
-      <rect x="200" y="200" width="20" height="20"/>
-      <rect x="240" y="200" width="20" height="20"/>
-      <rect x="280" y="200" width="20" height="20"/>
-      <rect x="200" y="240" width="20" height="20"/>
-      <rect x="280" y="240" width="20" height="20"/>
-      <rect x="200" y="280" width="20" height="20"/>
-      <rect x="240" y="280" width="20" height="20"/>
-      <rect x="280" y="280" width="20" height="20"/>
-      <rect x="320" y="240" width="20" height="20"/>
-      <rect x="320" y="280" width="20" height="20"/>
-      <rect x="320" y="200" width="20" height="20"/>
-      <rect x="200" y="320" width="20" height="20"/>
-      <rect x="240" y="320" width="20" height="20"/>
-    </g>
-    <g fill="none" stroke="${lightBg}" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M250 360 C 215 330, 195 305, 220 280 C 245 255, 290 270, 295 240 C 300 210, 270 195, 240 200"/>
-    </g>
+  <g transform="translate(64 80) scale(0.535)">
+    <image x="0" y="0" width="320" height="320" xlink:href="data:image/png;base64,${srcB64}"/>
+    <text x="160" y="392" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-weight="800" font-size="86" letter-spacing="3" fill="#fff">SELACODE</text>
+    <text x="160" y="438" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-weight="500" font-size="40" letter-spacing="6" fill="#fff" opacity="0.85">BY SELADEVS</text>
   </g>
 </svg>`;
 }
@@ -101,11 +61,12 @@ const targets = [
   { file: 'icon-192.png', size: 192, source: svg },
   { file: 'icon-512.png', size: 512, source: svg },
   { file: 'icon-maskable-512.png', size: 512, source: maskable },
-  { file: 'apple-touch-icon.png', size: 180, source: svg }
+  { file: 'apple-touch-icon.png', size: 180, source: svg },
+  { file: 'selacode-og.png', size: 1200, source: svg }
 ];
 
 for (const t of targets) {
   await sharp(Buffer.from(t.source)).resize(t.size, t.size).png().toFile(resolve(root, t.file));
 }
 
-console.log('Icons written to', root);
+console.log('Icons regenerated from seladevslogo.png →', root);

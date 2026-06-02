@@ -37,6 +37,7 @@
 ### 2026-06-02 — Step 1: bootstrap
 - Created `selacode/` with `package.json` (Next 14.2.15, React 18.3, `qrcode` 1.5.4, TypeScript 5.5), `tsconfig.json` (strict, `paths: { "@/*": ["./*"] }`), `next.config.mjs` (security headers for `/sw.js` and `/manifest.webmanifest`), and `.gitignore`.
 - Installed deps: 354 packages, no errors.
+- 2026-06-02 follow-up: brand assets were swapped to the supplied `public/icons/seladevslogo.png` (1080×1080, alpha). `scripts/build-icons.mjs` now embeds the logo inside `icon.svg` and `icon-maskable.svg` with "SELACODE" + "BY SELADEVS" wordmark, and rasterises 192 / 512 / 512-maskable / 180-apple / 1200-og via `sharp`. The on-page brand in `app/layout.tsx` uses `<img src="/icons/seladevslogo.png">` with the line "selacode *by seladevs*"; footer says "selacode by seladevs". SW cache bumped to `selacode-v2` and `seladevslogo.png` added to the precache shell. Build + typecheck + 9-endpoint smoke test all pass.
 
 ### Step 2: theme + global CSS
 - Authored `styles/globals.css` with the red palette:

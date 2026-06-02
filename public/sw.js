@@ -1,4 +1,4 @@
-const CACHE = 'selacode-v1';
+const CACHE = 'selacode-v2';
 const SHELL = [
   './',
   './index.html',
@@ -7,7 +7,8 @@ const SHELL = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
-  './icons/icon.svg'
+  './icons/icon.svg',
+  './icons/seladevslogo.png'
 ];
 
 self.addEventListener('install', (event) => {
